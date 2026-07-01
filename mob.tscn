@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://b6clkj0jbbrvw"]
+
+[ext_resource type="Script" uid="uid://crc41ktp6250u" path="res://mob.gd" id="1_s5nov"]
+[ext_resource type="Texture2D" uid="uid://by2ba8e7q2syd" path="res://mob_res/move.0.png" id="2_b3mxk"]
+[ext_resource type="Texture2D" uid="uid://dofueote4bwkw" path="res://mob_res/move.1.png" id="3_1qmh0"]
+[ext_resource type="Texture2D" uid="uid://fmxgmue4gqi2" path="res://mob_res/move.2.png" id="4_gfurk"]
+[ext_resource type="Texture2D" uid="uid://3ynjh1iubpgl" path="res://mob_res/move.3.png" id="5_ieysi"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cixyi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_b3mxk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_1qmh0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_gfurk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ieysi")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ulmv"]
+size = Vector2(81, 49)
+
+[node name="Mob" type="RigidBody2D" unique_id=725101189]
+collision_mask = 0
+gravity_scale = 0.0
+script = ExtResource("1_s5nov")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=789851642]
+sprite_frames = SubResource("SpriteFrames_cixyi")
+animation = &"walk"
+frame = 3
+frame_progress = 0.08238572
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1181507514]
+position = Vector2(-0.5, 2.5)
+shape = SubResource("RectangleShape2D_7ulmv")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=419380188]
